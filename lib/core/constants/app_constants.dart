@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -141,7 +141,7 @@ class AppConstants {
   // static const String famzyLogoimage = 'assets/logos/FAMZYLogo.png';
   // static const String googleLogoimage = 'assets/logos/google_logo.png';
   static const String companyLogo = 'assets/logos/company-logo.png';
-  static const String companyLogos = 'assets/logos/company-logos.png';
+  // static const String companyLogos = 'assets/logos/company-logos.png';
 
   // //animation path
   // static const String successAnimation = 'assets/animations/success.json';

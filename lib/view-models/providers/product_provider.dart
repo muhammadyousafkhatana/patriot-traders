@@ -44,7 +44,7 @@
 //created by: FAMZY CodeWorks
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rehan_trader_website/core/utils/product_helper.dart';
 import 'package:rehan_trader_website/models/product_image_model.dart';
 import 'package:rehan_trader_website/models/product_model.dart';
@@ -75,32 +75,76 @@ class ProductProvider extends ChangeNotifier {
   TextEditingController priceController = TextEditingController();
   TextEditingController offerController = TextEditingController();
 
-  Future<void> pickImages() async {
-    try {
-      FilePickerResult? result = await FilePicker.pickFiles(
-        allowMultiple: true,
-        type: FileType.image,
-        withData: true,
-        compressionQuality: 30,
-      );
+  // Future<void> pickImages() async {
+  //   try {
+  //     FilePickerResult? result = await FilePicker.pickFiles(
+  //       allowMultiple: true,
+  //       type: FileType.image,
+  //       withData: true,
+  //       compressionQuality: 30,
+  //     );
 
-      if (result != null) {
-        for (var file in result.files) {
-          if (selectedImages.length < 3) {
-            if (file.bytes != null) {
-              selectedImages.add(
-                ProductImageModel(bytes: file.bytes!, name: file.name),
-              );
-            }
-          }
-        }
+  //     if (result != null) {
+  //       for (var file in result.files) {
+  //         if (selectedImages.length < 3) {
+  //           if (file.bytes != null) {
+  //             selectedImages.add(
+  //               ProductImageModel(bytes: file.bytes!, name: file.name),
+  //             );
+  //           }
+  //         }
+  //       }
 
-        notifyListeners();
-      }
-    } catch (e) {
-      debugPrint('Image Picker Error: $e');
+  //       notifyListeners();
+  //     }
+  //   } catch (e) {
+  //     debugPrint('Image Picker Error: $e');
+  //   }
+  // }
+
+
+
+Future<void> pickImages() async {
+  try {
+    final List<PlatformFile> files = await FilePicker.pickFiles(
+      type: FileType.image,
+      compressionQuality: 30,
+    );
+
+    if (files.isEmpty) return;
+
+    final remainingSlots = 3 - selectedImages.length;
+
+    if (remainingSlots <= 0) {
+      debugPrint('Maximum 3 images allowed.');
+      return;
     }
+
+    final selectedFiles = files.take(remainingSlots);
+
+    for (final file in selectedFiles) {
+      final bytes = await file.readAsBytes();
+
+      if (bytes.isNotEmpty) {
+        selectedImages.add(
+          ProductImageModel(
+            bytes: bytes,
+            name: file.name,
+          ),
+        );
+      }
+    }
+
+    // Clear previous validation error.
+    _imageValidationError = null;
+
+    notifyListeners();
+  } catch (e, stackTrace) {
+    debugPrint('Image Picker Error: $e');
+    debugPrintStack(stackTrace: stackTrace);
   }
+}
+
 
   // REMOVE IMAGE
   void removeImage(int index) {
