@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rehan_trader_website/core/services/admin_auth_service.dart';
 
 class AdminProvider extends ChangeNotifier {

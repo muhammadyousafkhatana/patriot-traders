@@ -1,6 +1,7 @@
 //created by: FAMZY CodeWorks
 
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:rehan_trader_website/core/constants/app_constants.dart';
@@ -187,6 +188,7 @@ class ExampleSidebarX extends StatelessWidget {
         );
       },
       footerBuilder: (context, extended) {
+        if (kIsWeb) return SizedBox.shrink();
         return
         // _buildFooter(context, isAdminLoggedIn);
         Padding(
@@ -226,6 +228,7 @@ class ExampleSidebarX extends StatelessWidget {
                   ],
                 ),
         );
+      
       },
       items: [
         _buildSidebarItem(context, 'HOME', 0),

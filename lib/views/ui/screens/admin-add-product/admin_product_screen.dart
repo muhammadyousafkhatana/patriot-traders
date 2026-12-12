@@ -1,7 +1,7 @@
 //created by: FAMZY CodeWorks
 
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -295,7 +295,7 @@ class _AdminProductScreenState extends State<AdminProductScreen> {
             SizedBox(height: 20.h),
             Selector<ProductProvider, bool>(
               selector: (_, prodProvider) => prodProvider.isLoading,
-              builder: (_, isLoading, __) => CustomLoadingButton(
+              builder: (_, isLoading, _) => CustomLoadingButton(
                 isSmallScreen: isSmallScreen,
                 isLoading: isLoading,
                 height: isSmallScreen ? 50.h : 80.h,

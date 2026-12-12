@@ -1,5 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:rehan_trader_website/firebase_options.dart';
 import 'package:rehan_trader_website/core/constants/app_constants.dart';
@@ -20,6 +22,11 @@ Future<void> main() async {
 
   // Pre-initialize ScreenUtil for sizing logic
   await ScreenUtil.ensureScreenSize();
+
+  if (kIsWeb) {
+    usePathUrlStrategy();
+  }
+
   runApp(
     MultiProvider(
       providers: [
@@ -45,7 +52,7 @@ class RehanTradersWeb extends StatelessWidget {
       minTextAdapt: true,
       builder: (context, child) {
         return MaterialApp(
-          title: 'Rehan Traders',
+          title: 'Patriot Traders',
           theme: ThemeData(
             scaffoldBackgroundColor: AppConstants.primaryTransGColor,
             useMaterial3: false,
@@ -66,7 +73,7 @@ class RehanTradersWeb extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           navigatorKey: NavigationService().navigatorKey,
           navigatorObservers: [AppRouteObserver()],
-          initialRoute: AppRoutes.splash,
+          // initialRoute: AppRoutes.splash,
           onGenerateRoute: AppRoutes.generateRoute,
         );
       },

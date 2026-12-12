@@ -65,7 +65,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mime/mime.dart';
 import 'package:rehan_trader_website/models/product_image_model.dart';
 import 'package:rehan_trader_website/models/product_model.dart';

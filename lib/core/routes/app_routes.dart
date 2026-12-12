@@ -132,7 +132,7 @@
 
 //created by: FAMZY CodeWorks
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rehan_trader_website/views/ui/screens/admin-login/admin_login_screen.dart';
 import 'package:rehan_trader_website/views/ui/screens/dashboard-screen/dashboard_screen.dart';
 import 'package:rehan_trader_website/views/ui/screens/home-screen/category-products-screen/category_product_screen.dart';
@@ -141,14 +141,16 @@ import 'package:rehan_trader_website/views/ui/screens/splash-screen/splash_scree
 class AppRoutes {
   static const String splash = '/';
   static const String home = '/home-screen';
-  static const String dashboard = '/dashboard-screen';
-  static const String adminLogin = '/admin-login-screen';
+  static const String dashboard = '/dashboard';      // was /dashboard-screen
+  static const String adminLogin = '/admin';         // was /admin-login-screen
+  // static const String dashboard = '/dashboard-screen';
+  // static const String adminLogin = '/admin-login-screen';
   static const String categoryProducts = '/category-products-sreen';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case splash:
-        return MaterialPageRoute(builder: (_) => SplashScreen());
+        return MaterialPageRoute(builder: (_) => SplashScreen(),settings: settings);
       case dashboard:
         return MaterialPageRoute(builder: (_) => DashboardScreen());
       case adminLogin:

@@ -35,7 +35,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rehan_trader_website/core/services/product_service.dart';
 import 'package:rehan_trader_website/models/product_model.dart';
 

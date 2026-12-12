@@ -43,7 +43,7 @@
 // created by FAMZY CodeWorks
 
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rehan_trader_website/core/constants/app_constants.dart';
 
 class NavigationService {
