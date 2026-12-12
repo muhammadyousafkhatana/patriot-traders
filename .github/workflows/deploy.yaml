@@ -27,7 +27,7 @@ jobs:
 
       - name: Build web app
         # ⚠️ CRITICAL: The --base-href must match your repository name exactly, including both slashes.
-        run: flutter build web --release --base-href "/rehan-traders-flutter/"
+        run: flutter build web --release --base-href "/patriot-traders/"
       
       - name: SPA fallback for deep links
         run: cp build/web/index.html build/web/404.html
