@@ -24,6 +24,11 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     debugPrint('*********splash Screen started');
     Timer(const Duration(seconds: 2), () async {
+
+      // Only redirect if we are still on the root route
+  if (ModalRoute.of(context)?.settings.name == AppRoutes.splash) {
+   
+  
       // SharedPreferences prefs = await SharedPreferences.getInstance();
       // bool isRememberMeChecked = prefs.getBool('isRememberMeChecked') ?? false;
 
@@ -38,6 +43,7 @@ class _SplashScreenState extends State<SplashScreen> {
               DashboardScreen(),
         ),
       );
+    }
     });
   }
 
