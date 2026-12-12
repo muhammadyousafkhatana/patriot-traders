@@ -26,25 +26,37 @@ class _SplashScreenState extends State<SplashScreen> {
     debugPrint('*********splash Screen started');
     Timer(const Duration(seconds: 2), () async {
 
-      // Only redirect if we are still on the root route
-  if (ModalRoute.of(context)?.settings.name == AppRoutes.splash) {
+  //     // Only redirect if we are still on the root route
+  // if (ModalRoute.of(context)?.settings.name == AppRoutes.splash) {
    
   
-      // SharedPreferences prefs = await SharedPreferences.getInstance();
-      // bool isRememberMeChecked = prefs.getBool('isRememberMeChecked') ?? false;
+  //     // SharedPreferences prefs = await SharedPreferences.getInstance();
+  //     // bool isRememberMeChecked = prefs.getBool('isRememberMeChecked') ?? false;
 
-      debugPrint('*********splash Screen ready to navigate to home screen');
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              // isRememberMeChecked ? DashboardScreen() :
-              // LoginScreen()
-              // HomeScreen(),
-              DashboardScreen(),
-        ),
-      );
-    }
+  //     debugPrint('*********splash Screen ready to navigate to home screen');
+  //     Navigator.pushReplacement(
+  //       context,
+  //       MaterialPageRoute(
+  //         builder: (context) =>
+  //             // isRememberMeChecked ? DashboardScreen() :
+  //             // LoginScreen()
+  //             // HomeScreen(),
+  //             DashboardScreen(),
+  //       ),
+  //     );
+  //   }
+
+   // Only redirect if we are still on the splash route
+  final currentRoute = ModalRoute.of(context)?.settings.name;
+  if (currentRoute == '/' || currentRoute == AppRoutes.splash) {
+    debugPrint('Splash: navigating to dashboard');
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const DashboardScreen()),
+    );
+  } else {
+    debugPrint('Splash: deep link detected ($currentRoute), skipping redirect');
+  }
     });
   }
 

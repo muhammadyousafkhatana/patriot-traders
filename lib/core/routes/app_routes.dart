@@ -145,16 +145,16 @@ class AppRoutes {
   static const String adminLogin = '/admin';         // was /admin-login-screen
   // static const String dashboard = '/dashboard-screen';
   // static const String adminLogin = '/admin-login-screen';
-  static const String categoryProducts = '/category-products-sreen';
+  static const String categoryProducts = '/category-products-screen';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case splash:
         return MaterialPageRoute(builder: (_) => SplashScreen(),settings: settings);
       case dashboard:
-        return MaterialPageRoute(builder: (_) => DashboardScreen());
+        return MaterialPageRoute(builder: (_) => DashboardScreen(), settings: settings);
       case adminLogin:
-        return MaterialPageRoute(builder: (_) => AdminLoginScreen());
+        return MaterialPageRoute(builder: (_) => AdminLoginScreen(), settings: settings);
       case categoryProducts:
         final args = settings.arguments as String;
         return MaterialPageRoute(
