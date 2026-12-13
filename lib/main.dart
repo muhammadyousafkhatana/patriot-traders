@@ -74,6 +74,33 @@ class RehanTradersWeb extends StatelessWidget {
           navigatorKey: NavigationService().navigatorKey,
           navigatorObservers: [AppRouteObserver()],
           // initialRoute: AppRoutes.splash,
+
+          
+  // Important: Generate only the requested initial route.
+  onGenerateInitialRoutes: (String initialRoute) {
+    final uri = Uri.parse(initialRoute);
+
+    String routeName = uri.path;
+
+    if (routeName.isEmpty) {
+      routeName = AppRoutes.splash;
+    }
+
+    // Normalize trailing slashes.
+    if (routeName.length > 1) {
+      routeName = routeName.replaceFirst(
+        RegExp(r'/+$'),
+        '',
+      );
+    }
+
+    return [
+      AppRoutes.generateRoute(
+        RouteSettings(name: routeName),
+      ),
+    ];
+  },
+
           onGenerateRoute: AppRoutes.generateRoute,
         );
       },
