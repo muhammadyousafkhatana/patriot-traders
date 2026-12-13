@@ -1,12 +1,55 @@
-name: Deploy Flutter Web to GitHub Pages
+# name: Deploy Flutter Web to GitHub Pages
+
+# on:
+#   push:
+#     branches:
+#       - main # or 'master' if that's your default branch
+
+# permissions:
+#   contents: write # Required to push the build to the gh-pages branch
+
+# jobs:
+#   build-and-deploy:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout repository
+#         uses: actions/checkout@v4
+
+#       - name: Setup Flutter
+#         uses: subosito/flutter-action@v2
+#         with:
+#           flutter-version: '3.x' # or pin to '3.10.4' to match your local pubspec.yaml
+#           channel: 'stable'
+#           cache: true
+
+#       - name: Install dependencies
+#         run: flutter pub get
+
+#       - name: Build web app
+#         # ⚠️ CRITICAL: The --base-href must match your repository name exactly, including both slashes.
+#         run: flutter build web --release --base-href "/patriot-traders/"
+      
+#       - name: SPA fallback for deep links
+#         run: cp build/web/index.html build/web/404.html
+
+#       - name: Deploy to GitHub Pages
+#         uses: peaceiris/actions-gh-pages@v4
+#         with:
+#           github_token: ${{ secrets.GITHUB_TOKEN }}
+#           publish_dir: ./build/web
+#           force_orphan: true # Keeps the gh-pages branch history clean
+
+
+
+
+#cloudflare: workflow: deploy
+
+name: Deploy Flutter Web to Cloudflare Pages
 
 on:
   push:
     branches:
       - main # or 'master' if that's your default branch
-
-permissions:
-  contents: write # Required to push the build to the gh-pages branch
 
 jobs:
   build-and-deploy:
@@ -18,7 +61,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.x' # or pin to '3.10.4' to match your local pubspec.yaml
+          flutter-version: '3.x'
           channel: 'stable'
           cache: true
 
@@ -26,15 +69,12 @@ jobs:
         run: flutter pub get
 
       - name: Build web app
-        # ⚠️ CRITICAL: The --base-href must match your repository name exactly, including both slashes.
-        run: flutter build web --release --base-href "/patriot-traders/"
-      
-      - name: SPA fallback for deep links
-        run: cp build/web/index.html build/web/404.html
+        # ⚠️ IMPORTANT: Changed to root base-href for Cloudflare Pages
+        run: flutter build web --release --base-href "/"
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/web
-          force_orphan: true # Keeps the gh-pages branch history clean
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=patriot-traders
