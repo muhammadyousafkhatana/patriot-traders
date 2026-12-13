@@ -188,7 +188,7 @@ class ExampleSidebarX extends StatelessWidget {
         );
       },
       footerBuilder: (context, extended) {
-        if (kIsWeb) return SizedBox.shrink();
+        
         return
         // _buildFooter(context, isAdminLoggedIn);
         Padding(
@@ -206,7 +206,9 @@ class ExampleSidebarX extends StatelessWidget {
                   },
                   text: 'Log Out',
                 )
-              : Column(
+              : 
+              kIsWeb ? SizedBox.shrink() :
+              Column(
                   children: [
                     Text(
                       'Are you Admin? To access more features',
