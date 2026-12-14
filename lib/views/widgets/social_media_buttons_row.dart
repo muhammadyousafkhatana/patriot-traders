@@ -215,7 +215,7 @@ class SocialMediaButtons extends StatelessWidget {
   Future<void> _launchWhatsApp(BuildContext context) async {
     await UrlLauncherHelper.launchLink(
       context: context,
-      url: 'https://wa.me/923143094341',
+      url: 'https://wa.me/923111414508',
       errorMessage: 'Could not open WhatsApp',
     );
   }
@@ -233,8 +233,8 @@ class SocialMediaButtons extends StatelessWidget {
   Future<void> _launchTwitter(BuildContext context) async {
     await UrlLauncherHelper.launchLink(
       context: context,
-      url: 'https://x.com/92MUSF',
-      errorMessage: 'Could not open Twitter/X',
+      url: 'https://www.tiktok.com/@patriot_traders',
+      errorMessage: 'Could not open TikTok',
     );
   }
 
@@ -245,7 +245,8 @@ class SocialMediaButtons extends StatelessWidget {
     try {
       await UrlLauncherHelper.launchLink(
         context: context,
-        url: 'https://www.facebook.com/Musf92',
+        // url: 'https://www.facebook.com/Musf92',
+        url: 'https://www.facebook.com/share/1CFaNNYRex/',
         errorMessage: 'Could not open Facebook',
       );
     } catch (e) {
@@ -308,7 +309,7 @@ class SocialMediaButtons extends StatelessWidget {
         IconButton(
           onPressed: () => _launchTwitter(context),
           icon: FaIcon(
-            FontAwesomeIcons.xTwitter, // Updated for X/Twitter
+            FontAwesomeIcons.tiktok, // Updated for X/Twitter
             color: Colors.white, // Black (or use 0xFF1DA1F2 for old blue)
             size: 28.h,
           ),
